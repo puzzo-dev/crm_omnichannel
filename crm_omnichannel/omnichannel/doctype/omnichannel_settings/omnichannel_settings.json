@@ -1,0 +1,149 @@
+{
+ "actions": [],
+ "creation": "2026-07-03 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "defaults_section",
+  "default_priority",
+  "auto_resolve_after_days",
+  "storage_section",
+  "storage_backend",
+  "media_max_bytes",
+  "s3_section",
+  "s3_bucket",
+  "s3_endpoint_url",
+  "s3_region",
+  "s3_path_prefix",
+  "s3_col",
+  "s3_access_key_id",
+  "s3_secret_access_key",
+  "s3_public_base_url",
+  "s3_presign_expiry"
+ ],
+ "fields": [
+  {
+   "fieldname": "defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Defaults"
+  },
+  {
+   "default": "Normal",
+   "fieldname": "default_priority",
+   "fieldtype": "Select",
+   "label": "Default Priority",
+   "options": "Low\nNormal\nHigh\nUrgent"
+  },
+  {
+   "fieldname": "auto_resolve_after_days",
+   "fieldtype": "Int",
+   "label": "Auto-resolve Idle Conversations After (days)"
+  },
+  {
+   "fieldname": "storage_section",
+   "fieldtype": "Section Break",
+   "label": "Media Storage"
+  },
+  {
+   "default": "System",
+   "description": "System uses the local Frappe File. S3-Compatible covers AWS S3, MinIO and Cloudflare R2.",
+   "fieldname": "storage_backend",
+   "fieldtype": "Select",
+   "label": "Storage Backend",
+   "options": "System\nS3-Compatible"
+  },
+  {
+   "default": "52428800",
+   "description": "Maximum inbound media size in bytes (default 50 MB).",
+   "fieldname": "media_max_bytes",
+   "fieldtype": "Int",
+   "label": "Media Max Bytes"
+  },
+  {
+   "depends_on": "eval:doc.storage_backend=='S3-Compatible'",
+   "fieldname": "s3_section",
+   "fieldtype": "Section Break",
+   "label": "S3 / R2 Configuration"
+  },
+  {
+   "fieldname": "s3_bucket",
+   "fieldtype": "Data",
+   "label": "Bucket"
+  },
+  {
+   "description": "R2: https://<account>.r2.cloudflarestorage.com — leave empty for AWS S3.",
+   "fieldname": "s3_endpoint_url",
+   "fieldtype": "Data",
+   "label": "Endpoint URL"
+  },
+  {
+   "fieldname": "s3_region",
+   "fieldtype": "Data",
+   "label": "Region"
+  },
+  {
+   "fieldname": "s3_path_prefix",
+   "fieldtype": "Data",
+   "label": "Path Prefix"
+  },
+  {
+   "fieldname": "s3_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "s3_access_key_id",
+   "fieldtype": "Password",
+   "label": "Access Key ID"
+  },
+  {
+   "fieldname": "s3_secret_access_key",
+   "fieldtype": "Password",
+   "label": "Secret Access Key"
+  },
+  {
+   "description": "For public buckets / CDN — skips presigning.",
+   "fieldname": "s3_public_base_url",
+   "fieldtype": "Data",
+   "label": "Public Base URL"
+  },
+  {
+   "default": "3600",
+   "fieldname": "s3_presign_expiry",
+   "fieldtype": "Int",
+   "label": "Presign Expiry (seconds)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-07-03 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnichannel",
+ "name": "Omnichannel Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Omnichannel Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

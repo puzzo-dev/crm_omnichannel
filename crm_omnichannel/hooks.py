@@ -5,6 +5,39 @@ app_description = "Omnichannel agent inbox for Frappe CRM"
 app_email = "dev@itechnologies.ng"
 app_license = "agpl-3.0"
 
+# ─── Active configuration ────────────────────────────────────────────────────
+# CRM is required; the WhatsApp gateway (frappe_whatsapp / frappe_whatsapp_openwa)
+# is an OPTIONAL soft dependency detected at runtime by the WhatsApp adapter.
+required_apps = ["frappe/crm"]
+
+# Channel adapter registry — maps a channel type to its ChannelAdapter subclass.
+# Other apps can extend this hook to register new channels without touching core.
+omnichannel_adapters = {
+	"WhatsApp": "crm_omnichannel.adapters.whatsapp.WhatsAppAdapter",
+	"Email": "crm_omnichannel.adapters.email.EmailAdapter",
+}
+
+scheduler_events = {
+	"cron": {
+		# Outbound delivery worker — every minute.
+		"* * * * *": [
+			"crm_omnichannel.engine.outbound.process_outbound_queue",
+		],
+	},
+}
+
+fixtures = [
+	{"doctype": "Role", "filters": [["name", "in", [
+		"Omnichannel Agent", "Omnichannel Supervisor", "Omnichannel Admin",
+	]]]},
+]
+
+after_install = "crm_omnichannel.install.after_install"
+# Roles have no `module` link, so Frappe's module-based uninstall never removes
+# them — sweep the app's own roles here to avoid orphan residue.
+before_uninstall = "crm_omnichannel.install.before_uninstall"
+
+# ─── Boilerplate reference (bench-generated) ─────────────────────────────────
 # Apps
 # ------------------
 

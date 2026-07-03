@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "creation": "2026-07-03 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "file_name",
+  "content_type",
+  "file_url",
+  "file",
+  "file_size",
+  "storage_backend",
+  "storage_key"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "file_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "File Name"
+  },
+  {
+   "columns": 2,
+   "fieldname": "content_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Content Type"
+  },
+  {
+   "columns": 3,
+   "fieldname": "file_url",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "File URL"
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Link",
+   "label": "File",
+   "options": "File"
+  },
+  {
+   "columns": 1,
+   "fieldname": "file_size",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Size"
+  },
+  {
+   "fieldname": "storage_backend",
+   "fieldtype": "Data",
+   "label": "Storage Backend",
+   "read_only": 1
+  },
+  {
+   "fieldname": "storage_key",
+   "fieldtype": "Data",
+   "label": "Storage Key",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-07-03 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Omnichannel",
+ "name": "Omnichannel Message Attachment",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
